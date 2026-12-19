@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="A crossword grid being filled in by handwriting">
+  <style>
+    .ink { fill: none; stroke: #233c3b; stroke-width: 3; stroke-linecap: round; }
+    .ink-thin { fill: none; stroke: #233c3b; stroke-width: 1.6; stroke-linecap: round; opacity: .5; }
+    .block { fill: #233c3b; }
+    .pen { animation: draw 8s linear infinite; stroke: #d98b3a; fill: none; stroke-width: 3.4; stroke-linecap: round; }
+    .fade { animation: fade 8s linear infinite; }
+    @keyframes draw {
+      0%   { stroke-dashoffset: 120; opacity: 1; }
+      60%  { stroke-dashoffset: 0; opacity: 1; }
+      92%  { stroke-dashoffset: 0; opacity: 1; }
+      100% { stroke-dashoffset: 120; opacity: 0; }
+    }
+    @keyframes fade {
+      0%, 8%   { opacity: 0; }
+      40%, 92% { opacity: .55; }
+      100%     { opacity: 0; }
+    }
+  </style>
+
+  <rect width="640" height="360" fill="#f7f5ef"/>
+
+  <!-- grid -->
+  <g transform="translate(96 44)">
+    <path class="ink-thin" d="M0 0 H272 M0 68 H272 M0 136 H272 M0 204 H272 M0 272 H272
+                             M0 0 V272 M68 0 V272 M136 0 V272 M204 0 V272 M272 0 V272"/>
+    <rect class="block" x="0" y="0" width="68" height="68"/>
+    <rect class="block" x="204" y="0" width="68" height="68"/>
+    <rect class="block" x="68" y="68" width="68" height="68"/>
+    <rect class="block" x="0" y="204" width="68" height="68"/>
+    <rect class="block" x="204" y="204" width="68" height="68"/>
+
+    <!-- letters already solved -->
+    <g class="ink" style="font: 44px ui-monospace, monospace; fill: #233c3b; stroke: none;">
+      <text x="34" y="112" text-anchor="middle">R</text>
+      <text x="102" y="180" text-anchor="middle">U</text>
+      <text x="170" y="112" text-anchor="middle">S</text>
+      <text x="238" y="180" text-anchor="middle">T</text>
+      <text x="102" y="248" text-anchor="middle">M</text>
+      <text x="170" y="248" text-anchor="middle">L</text>
+    </g>
+
+    <!-- one cell being written in -->
+    <g transform="translate(68 136)">
+      <path class="pen" d="M14 48 q10 -28 22 -30 q10 -2 6 14 q-4 14 6 12 q8 -2 12 -18"
+            stroke-dasharray="120" stroke-dashoffset="120"/>
+    </g>
+  </g>
+
+  <!-- handwriting strokes trailing off to the right -->
+  <g transform="translate(400 120)">
+    <path class="ink-thin" d="M0 20 q14 -18 28 0 q14 18 28 0 q14 -18 28 0"/>
+    <path class="ink-thin" d="M0 44 q14 -18 28 0 q14 18 28 0 q14 -18 28 0"/>
+    <path class="fade" d="M0 68 q14 -18 28 0 q14 18 28 0"/>
+    <text class="ink-thin" x="0" y="104" style="font: 13px ui-monospace, monospace; fill: #233c3b; stroke: none; letter-spacing: 2px;">HANDWRITING CORE</text>
+  </g>
+</svg>
